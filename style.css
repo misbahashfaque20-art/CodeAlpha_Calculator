@@ -1,0 +1,195 @@
+/* ===== GOOGLE FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+ 
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+/* ===== BODY ===== */
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0f0f0f;
+    background-image:
+        radial-gradient(circle at 20% 50%, #1a1a2e 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, #16213e 0%, transparent 50%);
+    font-family: 'Share Tech Mono', monospace;
+}
+ 
+/* ===== CALCULATOR CONTAINER ===== */
+.calculator {
+    background: linear-gradient(145deg, #1e1e1e, #141414);
+    border-radius: 24px;
+    padding: 24px;
+    width: 340px;
+    box-shadow:
+        0 0 0 1px #2a2a2a,
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        0 0 40px rgba(0, 200, 150, 0.05);
+}
+ 
+/* ===== DISPLAY ===== */
+.display {
+    background: #0a0a0a;
+    border-radius: 16px;
+    padding: 20px 20px 16px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+}
+ 
+/* Small expression text (shows what was typed) */
+.expression {
+    font-size: 14px;
+    color: #555;
+    min-height: 20px;
+    word-break: break-all;
+    text-align: right;
+    margin-bottom: 8px;
+    font-family: 'Share Tech Mono', monospace;
+}
+ 
+/* Big result number */
+.result {
+    font-size: 42px;
+    font-weight: 400;
+    color: #00c896;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 2px;
+    word-break: break-all;
+    text-align: right;
+    text-shadow: 0 0 20px rgba(0, 200, 150, 0.4);
+    transition: all 0.2s ease;
+}
+ 
+/* ===== BUTTONS GRID ===== */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+ 
+/* ===== BASE BUTTON ===== */
+.btn {
+    padding: 18px 10px;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-family: 'Share Tech Mono', monospace;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+ 
+/* Click ripple effect */
+.btn:active {
+    transform: scale(0.93);
+}
+ 
+/* ===== NUMBER BUTTONS ===== */
+.btn-number {
+    background: #242424;
+    color: #e0e0e0;
+    border: 1px solid #2e2e2e;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+ 
+.btn-number:hover {
+    background: #2e2e2e;
+    color: #ffffff;
+    border-color: #3a3a3a;
+}
+ 
+/* ===== OPERATOR BUTTONS ===== */
+.btn-operator {
+    background: #1a2a25;
+    color: #00c896;
+    border: 1px solid #1e3d30;
+    font-size: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+ 
+.btn-operator:hover {
+    background: #1e3530;
+    color: #00ffbb;
+    border-color: #00c896;
+    box-shadow: 0 0 12px rgba(0, 200, 150, 0.2);
+}
+ 
+/* ===== CLEAR BUTTONS (AC, Backspace) ===== */
+.btn-clear {
+    background: #2a1a1a;
+    color: #ff6b6b;
+    border: 1px solid #3d1e1e;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+ 
+.btn-clear:hover {
+    background: #351e1e;
+    color: #ff4444;
+    border-color: #ff4444;
+    box-shadow: 0 0 12px rgba(255, 70, 70, 0.2);
+}
+ 
+/* ===== EQUALS BUTTON ===== */
+.btn-equals {
+    background: linear-gradient(135deg, #00c896, #00a87a);
+    color: #000;
+    border: none;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 4px 20px rgba(0, 200, 150, 0.4);
+}
+ 
+.btn-equals:hover {
+    background: linear-gradient(135deg, #00ffbb, #00c896);
+    box-shadow: 0 6px 25px rgba(0, 200, 150, 0.6);
+    transform: translateY(-1px);
+}
+ 
+.btn-equals:active {
+    transform: scale(0.93);
+}
+ 
+/* ===== ZERO BUTTON (spans 2 columns) ===== */
+.btn-zero {
+    grid-column: span 2;
+    text-align: left;
+    padding-left: 24px;
+}
+ 
+/* ===== ERROR STATE ===== */
+.result.error {
+    color: #ff6b6b;
+    font-size: 24px;
+    text-shadow: 0 0 20px rgba(255, 70, 70, 0.4);
+}
+ 
+/* ===== RESPONSIVE ===== */
+@media (max-width: 400px) {
+    .calculator {
+        width: 300px;
+        padding: 18px;
+    }
+ 
+    .result {
+        font-size: 34px;
+    }
+ 
+    .btn {
+        padding: 15px 8px;
+        font-size: 16px;
+    }
+}
